@@ -22,6 +22,18 @@ class TrainController extends Controller
 
         return view('admin.dashboard', compact('trains', 'search'));
     }
+    public function getTrain(Request $request)
+    {
+        $search = $request->get('search');
+        
+        $trains = Train::when($search, function($query) use ($search) {
+            return $query->where('nama_kereta', 'like', "%{$search}%")
+                        ->orWhere('kode_kereta', 'like', "%{$search}%")
+                        ->orWhere('rute', 'like', "%{$search}%");
+        })->paginate(10);
+
+        return view('user.tickets.train', compact('trains', 'search'));
+    }
 
     /**
      * Show the form for creating a new resource.
@@ -34,21 +46,37 @@ class TrainController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'kode_kereta' => 'required|string|unique:trains',
-            'nama_kereta' => 'required|string|max:255',
-            'rute' => 'required|string|max:255',
-            'kelas' => 'required|string|in:Ekonomi,Bisnis,Eksekutif',
-            'harga' => 'required|integer|min:0',
-            'jumlah_kursi' => 'required|integer|min:1',
-        ]);
+public function store(Request $request)
+{
+    // Validasi tanpa kode_kereta
+    $validated = $request->validate([
+        'nama_kereta' => 'required|string|max:255',
+        'rute' => 'required|string|max:255',
+        'kelas' => 'required|string|in:Ekonomi,Bisnis,Eksekutif',
+        'harga' => 'required|integer|min:0',
+        'jumlah_kursi' => 'required|integer|min:1',
+    ]);
 
-        Train::create($validated);
+    // === Generate kode kereta otomatis ===
+    $lastTrain = Train::orderBy('id', 'desc')->first();
 
-        return redirect()->route('trains.index')->with('success', 'Data kereta berhasil ditambahkan!');
+    if (!$lastTrain) {
+        $newCode = 'KA001';
+    } else {
+        // Ambil angka setelah prefix "KA"
+        $number = (int) substr($lastTrain->kode_kereta, 2);
+        $newCode = 'KA' . str_pad($number + 1, 3, '0', STR_PAD_LEFT);
     }
+
+    // Tambahkan kode ke validated
+    $validated['kode_kereta'] = $newCode;
+
+    // Simpan data
+    Train::create($validated);
+
+    return redirect()->route('trains.index')->with('success', 'Data kereta berhasil ditambahkan!');
+}
+
 
     /**
      * Display the specified resource.

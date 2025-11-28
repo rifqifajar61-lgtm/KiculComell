@@ -41,8 +41,16 @@ class AuthController extends Controller
         }
 
           $request->session()->regenerate();
+if (Auth::user()->role === 'admin') {
+    return redirect()->route('trains.index')->with('success', 'Login berhasil sebagai Admin!');
+}
 
-    return redirect()->route('trains.index')->with('success', 'Login berhasil!');
+if (Auth::user()->role === 'member') {
+    return redirect()->route('trains.search')->with('success', 'Login berhasil sebagai Member!');
+}
+
+// fallback kalau role tidak dikenali
+return redirect()->route('login')->with('error', 'Role tidak dikenali!');
 
     }
 
@@ -51,6 +59,6 @@ class AuthController extends Controller
     public function logout(Request $request) {
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect('auth/login');
+        return redirect('login');
     }
 }

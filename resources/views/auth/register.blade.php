@@ -74,7 +74,7 @@
         <div class="text-center mt-6">
             <p class="text-gray-600">
                 Sudah punya akun? 
-                <a href="#" class="text-red-600 font-semibold hover:text-red-700">Masuk di sini</a>
+                <a href="/login" class="text-red-600 font-semibold hover:text-red-700">Masuk di sini</a>
             </p>
         </div>
     </div>

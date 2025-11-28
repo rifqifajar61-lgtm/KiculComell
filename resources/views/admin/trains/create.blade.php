@@ -24,23 +24,7 @@
                     @csrf
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- Kode Kereta -->
-                        <div>
-                            <label for="kode_kereta" class="block text-sm font-medium text-gray-700 mb-2">Kode Kereta *</label>
-                            <input 
-                                type="text" 
-                                id="kode_kereta"
-                                name="kode_kereta"
-                                value="{{ old('kode_kereta') }}"
-                                placeholder="Contoh: KA001"
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500"
-                                required
-                            >
-                            @error('kode_kereta')
-                                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                            @enderror
-                        </div>
-
+              
                         <!-- Nama Kereta -->
                         <div>
                             <label for="nama_kereta" class="block text-sm font-medium text-gray-700 mb-2">Nama Kereta *</label>

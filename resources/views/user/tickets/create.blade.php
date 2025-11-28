@@ -14,6 +14,12 @@
         <!-- Form -->
         <div class="bg-white rounded-xl shadow p-6">
             <form action="{{ route('tickets.store') }}" method="POST">
+                @if(session('error'))
+    <div class="mb-4 p-4 bg-red-100 border border-red-300 text-red-700 rounded-lg">
+        {{ session('error') }}
+    </div>
+@endif
+
                 @csrf
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">

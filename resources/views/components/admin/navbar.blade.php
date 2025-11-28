@@ -53,25 +53,20 @@
             <div class="p-4">
                 <ul class="space-y-2">
                     <li>
-                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-red-50">
+                        <a href="/admin" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-red-50">
                             <i class="fas fa-train text-gray-600 w-5"></i>
                             <span class="font-medium">Dashboard</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-red-50">
+                        <a href="/admin/train" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-red-50">
                             <i class="fas fa-train text-gray-600 w-5"></i>
                             <span class="font-medium">Data Kereta</span>
                         </a>
                     </li>
+                    
                     <li>
-                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-red-50">
-                            <i class="fas fa-route text-gray-600 w-5"></i>
-                            <span class="font-medium">Rute Perjalanan</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-red-50">
+                        <a href="/admin/ticket" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-red-50">
                             <i class="fas fa-ticket-alt text-gray-600 w-5"></i>
                             <span class="font-medium">Pemesanan Tiket</span>
                         </a>

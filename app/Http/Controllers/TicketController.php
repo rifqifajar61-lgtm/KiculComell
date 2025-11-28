@@ -22,6 +22,33 @@ class TicketController extends Controller
         return view('user.tickets.index', compact('tickets'));
     }
 
+
+
+    public function getAll(Request $request)
+{
+    $search = $request->get('search');
+
+    $tickets = Ticket::with(['train', 'user'])
+        ->when($search, function ($query) use ($search) {
+            $query->whereHas('train', function ($q) use ($search) {
+                $q->where('nama_kereta', 'like', "%{$search}%")
+                  ->orWhere('kode_kereta', 'like', "%{$search}%")
+                  ->orWhere('rute', 'like', "%{$search}%");
+            })
+            ->orWhereHas('user', function ($u) use ($search) {
+                $u->Where('email', 'like', "%{$search}%");
+            })
+            ->orWhere('id', 'like', "%{$search}%")->orWhere('nama_penumpang', 'like', "%{$search}%");
+        })
+        ->orderBy('created_at', 'desc')
+        ->paginate(10);
+
+    return view('admin.tickets.index', compact('tickets', 'search'));
+}
+
+
+
+   
     /**
      * Show the form for creating a new resource.
      */
@@ -34,28 +61,44 @@ class TicketController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'train_id' => 'required|exists:trains,id',
-            'nik' => 'required|string|size:16',
-            'nama_penumpang' => 'required|string|max:255',
-            'no_hp' => 'required|string|max:15',
-            'tanggal_berangkat' => 'required|date|after_or_equal:today',
-            'jumlah_tiket' => 'required|integer|min:1|max:10',
-            'metode_bayar' => 'required|in:bank,e-wallet',
-            'no_rek' => 'required|string|max:255',
-        ]);
+public function store(Request $request)
+{
+    $validated = $request->validate([
+        'train_id' => 'required|exists:trains,id',
+        'nik' => 'required|string|size:16',
+        'nama_penumpang' => 'required|string|max:255',
+        'no_hp' => 'required|string|max:15',
+        'tanggal_berangkat' => 'required|date|after_or_equal:today',
+        'jumlah_tiket' => 'required|integer|min:1|max:10',
+        'metode_bayar' => 'required|in:bank,e-wallet',
+        'no_rek' => 'required|string|max:255',
+    ]);
 
-        // Hitung total harga
-        $train = Train::findOrFail($validated['train_id']);
-        $validated['total_harga'] = $train->harga * $validated['jumlah_tiket'];
-        $validated['user_id'] = Auth::id();
+    // Ambil data kereta
+    $train = Train::findOrFail($validated['train_id']);
 
-        Ticket::create($validated);
-
-        return redirect()->route('tickets.index')->with('success', 'Tiket berhasil dipesan! Silakan lakukan pembayaran.');
+    // Cek kapasitas kursi tersisa
+    if ($validated['jumlah_tiket'] > $train->jumlah_kursi) {
+        return back()
+            ->with('error', 'Jumlah tiket melebihi kursi yang tersedia!')
+            ->withInput();
     }
+
+    // Hitung total harga
+    $validated['total_harga'] = $train->harga * $validated['jumlah_tiket'];
+    $validated['user_id'] = Auth::id();
+
+    // Simpan tiket
+    Ticket::create($validated);
+
+    // ➖ KURANGI KURSI
+    $train->jumlah_kursi -= $validated['jumlah_tiket'];
+    $train->save();
+
+    return redirect()->route('tickets.index')
+        ->with('success', 'Tiket berhasil dipesan! Silakan lakukan pembayaran.');
+}
+
 
     /**
      * Display the specified resource.

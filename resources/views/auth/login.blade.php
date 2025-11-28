@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar - Stasiun Suka Maju</title>
+    <title>Login - Stasiun Suka Maju</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -15,8 +15,8 @@
                 <i class="fas fa-train text-red-600 text-2xl"></i>
                 <h1 class="text-xl font-bold text-red-600">Stasiun Suka Maju</h1>
             </div>
-            <h2 class="text-2xl font-bold text-gray-800">Daftar Akun Baru</h2>
-            <p class="text-gray-600 mt-2">Isi data berikut untuk membuat akun</p>
+            <h2 class="text-2xl font-bold text-gray-800">Login Kembali</h2>
+            <p class="text-gray-600 mt-2">Isi data berikut untuk login kembali</p>
         </div>
 
         <!-- Registration Form -->
@@ -65,7 +65,7 @@
         <div class="text-center mt-6">
             <p class="text-gray-600">
                 Belum punya akun? 
-                <a href="#" class="text-red-600 font-semibold hover:text-red-700">Daftar di sini</a>
+                <a href="/auth/register" class="text-red-600 font-semibold hover:text-red-700">Daftar di sini</a>
             </p>
         </div>
     </div>
