@@ -15,8 +15,8 @@
                 <i class="fas fa-train text-red-600 text-2xl"></i>
                 <h1 class="text-xl font-bold text-red-600">Stasiun Suka Maju</h1>
             </div>
-            <h2 class="text-2xl font-bold text-gray-800">Login Kembali</h2>
-            <p class="text-gray-600 mt-2">Isi data berikut untuk login kembali</p>
+            <h2 class="text-2xl font-bold text-gray-800">Login </h2>
+            <p class="text-gray-600 mt-2">Isi data berikut untuk login </p>
         </div>
 
         <!-- Registration Form -->
